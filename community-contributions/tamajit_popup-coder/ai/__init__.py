@@ -59,7 +59,7 @@ def solve_problem(problem_text) :
         {"role": "user", "content": user_prompt_prefix + problem_text}
     ]
 
-    response = openai.chat.completions.create(model="gpt-5-nano", messages=messages)
+    response = openai.chat.completions.create(model="gpt-6-luna", messages=messages)
     return response.choices[0].message.content
 
    

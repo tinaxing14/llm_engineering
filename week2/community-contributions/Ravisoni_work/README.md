@@ -10,7 +10,7 @@ A Jupyter notebook that runs a turn-taking debate among three personas — **Ale
 
 The same three system prompts are used twice:
 
-1. **Paid models** — Alex on OpenAI (`gpt-4.1-mini`), Blake on Anthropic (`claude-sonnet-4-5-20250929`), Charlie on Gemini (`gemini-2.5-pro`). Anthropic and Gemini are called through the OpenAI Python client with compatible `base_url` values.
+1. **Paid models** — Alex on OpenAI (`gpt-4.1-mini`), Blake on Anthropic (`claude-haiku-5-5`), Charlie on Gemini (`gemini-2.5-pro`). Anthropic and Gemini are called through the OpenAI Python client with compatible `base_url` values.
 2. **Ollama as three users** — the same personas, all served by a local Ollama model (default `llama3.2`).
 
 Each speaker sees their own lines as `assistant` and everyone else’s as `user`. Replies are shown as Markdown in the notebook.

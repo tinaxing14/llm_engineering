@@ -15,7 +15,7 @@ if api_key and api_key.startswith('sk-proj-') and len(api_key)>10:
 else:
     print("There might be a problem with your API key? Please visit the troubleshooting notebook!")
     
-MODEL = 'gpt-5-nano'
+MODEL = 'gpt-6-luna'
 openai = OpenAI()
 
 

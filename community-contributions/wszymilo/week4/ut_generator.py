@@ -36,14 +36,14 @@ anthropic_client = OpenAI(
 
 MODELS = [
     "gpt-4o-mini",
-    "gpt-5-nano",
+    "gpt-6-luna",
     "claude-haiku-4-5",
     "claude-3-haiku-20240307"
 ]
 
 CLIENTS = {
     "gpt-4o-mini": openai_client,
-    "gpt-5-nano": openai_client,
+    "gpt-6-luna": openai_client,
     "claude-haiku-4-5": anthropic_client,
     "claude-3-haiku-20240307": anthropic_client,
 }

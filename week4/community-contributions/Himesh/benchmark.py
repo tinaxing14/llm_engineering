@@ -5,7 +5,7 @@ Usage in notebook:
     from benchmark import benchmark_models
     
     models = {
-        "GPT-5 Nano":       "openai/gpt-5-nano",
+        "GPT-5 Nano":       "openai/gpt-6-luna",
         "Claude 3.5 Haiku": "anthropic/claude-3.5-haiku",
     }
     results = benchmark_models(openrouter, models, pi, compile_command, run_command, system_info=system_info)

@@ -12,7 +12,7 @@ if not(api_key and api_key.startswith('sk-proj-') and len(api_key)>10):
     print("There might be a problem with your API key.")
     
 MODEL4o = 'gpt-4o-mini'
-MODEL5nano = 'gpt-5-nano'
+MODEL5nano = 'gpt-6-luna'
 openai = OpenAI()
 
 #Selecting the links

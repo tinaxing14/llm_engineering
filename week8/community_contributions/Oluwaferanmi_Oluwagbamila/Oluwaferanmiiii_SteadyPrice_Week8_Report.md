@@ -32,7 +32,7 @@ This Week 8 project represents a **complete transformation** from Week 7's singl
 #### 4. **ScannerAgent**
 - **Coverage**: Real-time deal discovery from 100+ retailers
 - **Sources**: Amazon, Best Buy, Walmart, and 97+ additional retailers
-- **Processing**: GPT-5-mini with structured outputs
+- **Processing**: gpt-6-luna with structured outputs
 - **Role**: Continuous market surveillance
 
 #### 5. **PlannerAgent**

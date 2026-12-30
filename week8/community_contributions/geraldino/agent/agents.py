@@ -2,7 +2,7 @@
 
 This file contains all agents in one file:
   - Data models   : ScrapedDeal, Deal, DealSelection, Opportunity
-  - ScannerAgent  : fetches RSS feeds + GPT-5-mini deal selection
+  - ScannerAgent  : fetches RSS feeds + gpt-6-luna deal selection
   - PricerAgent   : calls fine-tuned Qwen2.5-3B on Modal for price estimation
   - MessagingAgent: sends deal notifications via Gmail SMTP
 
@@ -33,7 +33,6 @@ FEEDS = [
     "https://www.dealnews.com/c142/Electronics/?rss=1",
     "https://www.dealnews.com/c39/Computers/?rss=1",
     "https://www.dealnews.com/f1912/Smart-Home/?rss=1",
-
     # "https://www.dealnews.com/f1913/Automotive/?rss=1",
     # "https://www.dealsnews.com/c196/Home-Garden/?rss=1",
 ]
@@ -55,20 +54,20 @@ def extract(html_snippet: str) -> str:
 class ScrapedDeal:
     """A class to represent a deal retrieved from an RSS feed."""
 
-    title:    str
-    summary:  str
-    url:      str
-    details:  str
+    title: str
+    summary: str
+    url: str
+    details: str
     features: str
 
     def __init__(self, entry: Dict):
-        self.title   = entry["title"]
+        self.title = entry["title"]
         self.summary = extract(entry["summary"])
-        self.url     = entry["links"][0]["href"]
+        self.url = entry["links"][0]["href"]
         try:
             response = requests.get(self.url, timeout=10)
-            soup     = BeautifulSoup(response.content, "html.parser")
-            section  = soup.find("div", class_="content-section")
+            soup = BeautifulSoup(response.content, "html.parser")
+            section = soup.find("div", class_="content-section")
             if section:
                 content = section.get_text().replace("\nmore", "").replace("\n", " ")
                 if "Features" in content:
@@ -83,8 +82,8 @@ class ScrapedDeal:
         self.truncate()
 
     def truncate(self):
-        self.title    = self.title[:100]
-        self.details  = self.details[:500]
+        self.title = self.title[:100]
+        self.details = self.details[:500]
         self.features = self.features[:500]
 
     def __repr__(self):
@@ -145,11 +144,10 @@ class DealSelection(BaseModel):
 
 class Opportunity(BaseModel):
     """A deal where our model estimates the item is worth more than listed."""
-    deal:     Deal
-    estimate: float   # model's estimated real market value
-    discount: float   # saving: estimate - price
 
-
+    deal: Deal
+    estimate: float  # model's estimated real market value
+    discount: float  # saving: estimate - price
 
 
 # SCANNER AGENT
@@ -182,6 +180,7 @@ class ScannerAgent:
     Fetches RSS deals, sends to GPT-4o-mini for structured selection.
     Returns a DealSelection of the 5 best deals with confirmed prices.
     """
+
     MODEL = "gpt-4o-mini"
 
     def __init__(self):
@@ -189,7 +188,11 @@ class ScannerAgent:
         logger.info("ScannerAgent ready.")
 
     def _make_user_prompt(self, scraped: list) -> str:
-        return USER_PROMPT_PREFIX + "\n\n".join(d.describe() for d in scraped) + USER_PROMPT_SUFFIX
+        return (
+            USER_PROMPT_PREFIX
+            + "\n\n".join(d.describe() for d in scraped)
+            + USER_PROMPT_SUFFIX
+        )
 
     def scan(self, show_progress: bool = False) -> DealSelection:
         logger.info("ScannerAgent: fetching deals from RSS feeds…")
@@ -199,7 +202,7 @@ class ScannerAgent:
         logger.info(f"ScannerAgent: sending {len(scraped)} deals to {self.MODEL}…")
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user",   "content": self._make_user_prompt(scraped)},
+            {"role": "user", "content": self._make_user_prompt(scraped)},
         ]
         response = self.client.beta.chat.completions.parse(
             model=self.MODEL, messages=messages, response_format=DealSelection
@@ -211,11 +214,10 @@ class ScannerAgent:
         return result
 
 
-
-# PRICER AGENT 
+# PRICER AGENT
 # ══════════════════════════════════════════════════════════════════════════════
 
-MIN_DISCOUNT = 20.0   # minimum $ savings to allow a deal to be considered
+MIN_DISCOUNT = 20.0  # minimum $ savings to allow a deal to be considered
 
 
 class PricerAgent:
@@ -232,7 +234,8 @@ class PricerAgent:
         """Connect to the deployed Modal service."""
         try:
             import modal
-            cls    = modal.Cls.from_name("smart-deal-pricer", "Pricer")
+
+            cls = modal.Cls.from_name("smart-deal-pricer", "Pricer")
             pricer = cls()
             logger.info("PricerAgent: connected to Modal service.")
             return pricer
@@ -274,11 +277,12 @@ class PricerAgent:
         return opportunities
 
 
-# MESSAGING AGENT 
+# MESSAGING AGENT
 # ══════════════════════════════════════════════════════════════════════════════
 
+
 def _deal_block(opp: Opportunity) -> str:
-    saving     = opp.estimate - opp.deal.price
+    saving = opp.estimate - opp.deal.price
     saving_pct = round((saving / opp.estimate) * 100) if opp.estimate > 0 else 0
     return (
         f"<hr>"
@@ -293,12 +297,12 @@ def _deal_block(opp: Opportunity) -> str:
 
 
 def _send(subject: str, html: str, plain: str) -> bool:
-    smtp_host     = os.getenv("SMTP_HOST",     "smtp.gmail.com")
-    smtp_port     = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user     = os.getenv("SMTP_USER",     "")
+    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    smtp_port = int(os.getenv("SMTP_PORT", "587"))
+    smtp_user = os.getenv("SMTP_USER", "")
     smtp_password = os.getenv("SMTP_PASSWORD", "")
-    email_from    = os.getenv("EMAIL_FROM",    smtp_user)
-    email_to      = os.getenv("EMAIL_TO",      "")
+    email_from = os.getenv("EMAIL_FROM", smtp_user)
+    email_to = os.getenv("EMAIL_TO", "")
 
     if not all([smtp_user, smtp_password, email_to]):
         logger.error("SMTP credentials or EMAIL_TO not set — check your .env")
@@ -306,15 +310,19 @@ def _send(subject: str, html: str, plain: str) -> bool:
     msg = MIMEMultipart("alternative")
     msg["Subject"], msg["From"], msg["To"] = subject, email_from, email_to
     msg.attach(MIMEText(plain, "plain"))
-    msg.attach(MIMEText(html,  "html"))
+    msg.attach(MIMEText(html, "html"))
     try:
         with smtplib.SMTP(smtp_host, smtp_port) as s:
-            s.ehlo(); s.starttls(); s.login(smtp_user, smtp_password)
+            s.ehlo()
+            s.starttls()
+            s.login(smtp_user, smtp_password)
             s.sendmail(email_from, email_to, msg.as_string())
         logger.info(f"Email sent to {email_to}")
         return True
     except smtplib.SMTPAuthenticationError:
-        logger.error("SMTP auth failed — use a Gmail App Password: https://support.google.com/accounts/answer/185833")
+        logger.error(
+            "SMTP auth failed — use a Gmail App Password: https://support.google.com/accounts/answer/185833"
+        )
         return False
     except Exception as exc:
         logger.error(f"Email failed: {exc}")
@@ -322,7 +330,6 @@ def _send(subject: str, html: str, plain: str) -> bool:
 
 
 class MessagingAgent:
-
     def alert(self, opportunity: Opportunity) -> bool:
         """Called when user clicks a row in the Gradio UI."""
         return self.notify(
@@ -337,9 +344,9 @@ class MessagingAgent:
         return _send("Smart Deal Digest", f"<p>{message}</p>", message)
 
     def notify(self, description: str, price: float, estimate: float, url: str) -> bool:
-        saving     = estimate - price
+        saving = estimate - price
         saving_pct = round((saving / estimate) * 100) if estimate > 0 else 0
-        subject    = f"Deal alert: save ${saving:,.0f} ({saving_pct}% off)"
+        subject = f"Deal alert: save ${saving:,.0f} ({saving_pct}% off)"
         plain = (
             f"{description}\n\n"
             f"  Listed:          ${price:,.2f}\n"
@@ -363,11 +370,11 @@ class MessagingAgent:
         if not opportunities:
             logger.info("No opportunities — skipping email.")
             return True
-        today   = datetime.now().strftime("%d %b %Y")
-        count   = len(opportunities)
+        today = datetime.now().strftime("%d %b %Y")
+        count = len(opportunities)
         subject = f"Smart Deal Digest — {count} deal{'s' if count != 1 else ''} found ({today})"
-        blocks  = "".join(_deal_block(o) for o in opportunities)
-        html    = (
+        blocks = "".join(_deal_block(o) for o in opportunities)
+        html = (
             f"<h3>Smart Deal Digest — {today}</h3>"
             f"<p>{count} deal{'s' if count != 1 else ''} where the listed price is below estimated market value.</p>"
             f"{blocks}"

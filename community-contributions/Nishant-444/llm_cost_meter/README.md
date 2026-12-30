@@ -18,7 +18,7 @@ from cost_meter import CostMeter
 meter = CostMeter()
 openai = meter.wrap(OpenAI())
 
-response = openai.chat.completions.create(model="gpt-5-nano", messages=messages)
+response = openai.chat.completions.create(model="gpt-6-luna", messages=messages)
 
 meter.report()
 ```
@@ -29,8 +29,8 @@ other change.
 ```
 model                        calls        in       out  reason  cached        USD
 ---------------------------------------------------------------------------------
-gpt-5-nano                       2     2,000       550     128       0   0.000320
-claude-sonnet-4-5-20250929       1     2,000       900       0       0   0.019500
+gpt-6-luna                       2     2,000       550     128       0   0.000320
+claude-haiku-5-5       1     2,000       900       0       0   0.019500
 llama3.2                         1       500       300       0       0   0.000000
 ```
 

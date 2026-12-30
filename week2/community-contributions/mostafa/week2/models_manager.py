@@ -4,7 +4,7 @@ from openai import OpenAI
 
 
 OLLAMA_BASE_URL = os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434/v1')
-default_remote_models = ['gpt-4o-mini', 'gpt-5-nano', 'gpt-4.1-mini']
+default_remote_models = ['gpt-4o-mini', 'gpt-6-luna', 'gpt-4.1-mini']
 
 
 class ModelsManager:

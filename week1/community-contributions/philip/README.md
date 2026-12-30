@@ -8,14 +8,14 @@ A technical question explainer tool that demonstrates familiarity with both Open
 
 - Takes a technical question
 - Gets responses from both GPT-4o-mini and Llama 3.2
-- Compares the two responses using GPT-5-nano
+- Compares the two responses using gpt-6-luna
 - Evaluates which explanation is better for beginners
 
 ## Features
 
 - **Dual Model Response**: Uses both OpenAI's GPT-4o-mini and local Llama 3.2
 - **Streaming Output**: Real-time display of responses as they're generated
-- **Automated Comparison**: Uses GPT-5-nano to evaluate and rank both responses
+- **Automated Comparison**: Uses gpt-6-luna to evaluate and rank both responses
 - **Beginner-Focused**: Optimized for educational content with clear, beginner-friendly explanations
 
 ## Evaluation Criteria

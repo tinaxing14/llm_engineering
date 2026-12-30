@@ -58,9 +58,9 @@ class Config:
     weight_frontier: float = 0.8
     weight_specialist: float = 0.1
     weight_nn: float = 0.1
-    scanner_model: str = "gpt-5-nano"
-    frontier_model: str = "gpt-5-nano"
-    preprocessor_model: str = "gpt-5-nano"
+    scanner_model: str = "gpt-6-luna"
+    frontier_model: str = "gpt-6-luna"
+    preprocessor_model: str = "gpt-6-luna"
     timer_interval_sec: float = 300.0
     plot_max_datapoints: int = 800
     log_buffer_max: int = 500

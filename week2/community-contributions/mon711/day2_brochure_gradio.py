@@ -11,7 +11,7 @@ openai_api_key = os.getenv("OPENAI_API_KEY")
 anthropic_api_key = os.getenv("ANTHROPIC_API_KEY")
 google_api_key = os.getenv("GOOGLE_API_KEY")
 
-gpt_model = "gpt-5-nano"
+gpt_model = "gpt-6-luna"
 
 openai = OpenAI()
 
@@ -169,7 +169,7 @@ def stream_brochure(company_name, url, model):
         
 name_input = gr.Textbox(label="Company name:")
 url_input = gr.Textbox(label="Landing page URL including http:// or https://")
-model_selector = gr.Dropdown(["gpt-5-nano","gpt-5.4-nano", "gpt-4.1-nano", "gpt-4o-mini", "gpt-4.1-mini"], label="Select OpenAI model", value="gpt-5-nano")
+model_selector = gr.Dropdown(["gpt-6-luna","gpt-5.4-nano", "gpt-4.1-nano", "gpt-4o-mini", "gpt-4.1-mini"], label="Select OpenAI model", value="gpt-6-luna")
 message_output=gr.Markdown(label="Response:")
 
 view=gr.Interface(
@@ -178,7 +178,7 @@ view=gr.Interface(
     inputs=[name_input, url_input, model_selector],
     outputs=[message_output],
     examples=[
-            ["Hugging Face", "https://huggingface.co", "gpt-5-nano"],
+            ["Hugging Face", "https://huggingface.co", "gpt-6-luna"],
             ["Edward Donner", "https://edwarddonner.com", "gpt-4o-mini"]
         ], 
     flagging_mode="never"

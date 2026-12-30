@@ -21,22 +21,22 @@ class Agent:
     """
 
     # Foreground colors
-    RED = '\033[31m'
-    GREEN = '\033[32m'
-    YELLOW = '\033[33m'
-    BLUE = '\033[34m'
-    MAGENTA = '\033[35m'
-    CYAN = '\033[36m'
-    WHITE = '\033[37m'
-    
+    RED = "\033[31m"
+    GREEN = "\033[32m"
+    YELLOW = "\033[33m"
+    BLUE = "\033[34m"
+    MAGENTA = "\033[35m"
+    CYAN = "\033[36m"
+    WHITE = "\033[37m"
+
     # Background color
-    BG_BLACK = '\033[40m'
-    
+    BG_BLACK = "\033[40m"
+
     # Reset code to return to default color
-    RESET = '\033[0m'
+    RESET = "\033[0m"
 
     name: str = ""
-    color: str = '\033[37m'
+    color: str = "\033[37m"
 
     def log(self, message):
         """
@@ -45,7 +45,6 @@ class Agent:
         color_code = self.BG_BLACK + self.color
         message = f"[{self.name}] {message}"
         logging.info(color_code + message + self.RESET)
-
 
 
 class AutonomousPlanningAgent(Agent):
@@ -88,7 +87,9 @@ class AutonomousPlanningAgent(Agent):
         Run the tool to notify the user
         """
         if self.opportunity:
-            self.log("Autonomous Planning agent is trying to notify the user a 2nd time; ignoring")
+            self.log(
+                "Autonomous Planning agent is trying to notify the user a 2nd time; ignoring"
+            )
         else:
             self.log("Autonomous Planning agent is notifying user")
             self.messenger.notify(description, deal_price, estimated_true_value, url)
@@ -179,7 +180,9 @@ class AutonomousPlanningAgent(Agent):
             arguments = json.loads(tool_call.function.arguments)
             tool = mapping.get(tool_name)
             result = tool(**arguments) if tool else ""
-            results.append({"role": "tool", "content": result, "tool_call_id": tool_call.id})
+            results.append(
+                {"role": "tool", "content": result, "tool_call_id": tool_call.id}
+            )
         return results
 
     system_message = "You find great deals on bargain products using your tools, and notify the user of the best bargain."
@@ -218,6 +221,8 @@ class AutonomousPlanningAgent(Agent):
         reply = response.choices[0].message.content
         self.log(f"Autonomous Planning Agent completed with: {reply}")
         return self.opportunity
+
+
 class EnsembleAgent(Agent):
     name = "Ensemble Agent"
     color = Agent.YELLOW
@@ -250,8 +255,6 @@ class EnsembleAgent(Agent):
         return combined
 
 
-
-
 class MessagingAgent(Agent):
     name = "Messaging Agent"
     color = Agent.WHITE
@@ -264,8 +267,12 @@ class MessagingAgent(Agent):
         whichever is specified in the constants
         """
         self.log("Messaging Agent is initializing")
-        self.pushover_user = os.getenv("PUSHOVER_USER", "your-pushover-user-if-not-using-env")
-        self.pushover_token = os.getenv("PUSHOVER_TOKEN", "your-pushover-user-if-not-using-env")
+        self.pushover_user = os.getenv(
+            "PUSHOVER_USER", "your-pushover-user-if-not-using-env"
+        )
+        self.pushover_token = os.getenv(
+            "PUSHOVER_TOKEN", "your-pushover-user-if-not-using-env"
+        )
         self.log("Messaging Agent has initialized Pushover and Claude")
 
     def push(self, text):
@@ -307,7 +314,9 @@ class MessagingAgent(Agent):
         )
         return response.choices[0].message.content
 
-    def notify(self, description: str, deal_price: float, estimated_true_value: float, url: str):
+    def notify(
+        self, description: str, deal_price: float, estimated_true_value: float, url: str
+    ):
         """
         Make an alert about the specified details
         """
@@ -315,8 +324,9 @@ class MessagingAgent(Agent):
         text = self.craft_message(description, deal_price, estimated_true_value)
         self.push(text[:200] + "... " + url)
         self.log("Messaging Agent has completed")
-class PlanningAgent(Agent):
 
+
+class PlanningAgent(Agent):
     name = "Planning Agent"
     color = Agent.GREEN
     DEAL_THRESHOLD = 50
@@ -358,7 +368,9 @@ class PlanningAgent(Agent):
             opportunities = [self.run(deal) for deal in selection.deals[:5]]
             opportunities.sort(key=lambda opp: opp.discount, reverse=True)
             best = opportunities[0]
-            self.log(f"Planning Agent has identified the best deal has discount ${best.discount:.2f}")
+            self.log(
+                f"Planning Agent has identified the best deal has discount ${best.discount:.2f}"
+            )
             if best.discount > self.DEAL_THRESHOLD:
                 self.messenger.alert(best)
             self.log("Planning Agent has completed a run")
@@ -367,7 +379,7 @@ class PlanningAgent(Agent):
 
 
 class ScannerAgent(Agent):
-    MODEL = "gpt-5-mini"
+    MODEL = "gpt-6-luna"
 
     SYSTEM_PROMPT = """You identify and summarize the 5 most detailed deals from a list, by selecting deals that have the most detailed, high quality description and the most clear price.
     Respond strictly in JSON with no explanation, using this format. You should provide the price as a number derived from the description. If the price of a deal isn't clear, do not include that deal in your response.

@@ -26,7 +26,7 @@ try:
 
     # Call the model
     response = client.chat.completions.create(
-        model="openai/gpt-5-nano", #openai/gpt-4o-mini
+        model="openai/gpt-6-luna", #openai/gpt-4o-mini
         messages=[
             {
                 "role": "system",

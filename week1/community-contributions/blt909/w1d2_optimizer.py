@@ -85,7 +85,7 @@ class Optimizer:
         return response.choices[0].message.content
 
     def evaluate_content(self, model, original_content, llama3_content, deepseek_content):
-        if model=="gpt-5-nano":
+        if model=="gpt-6-luna":
             openai = OpenAI()
         else:
             GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"

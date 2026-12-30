@@ -50,7 +50,7 @@
 ### 4. **ScannerAgent** (Deal Discovery)
 - 100+ retailer API integration
 - Real-time deal scanning
-- GPT-5-mini structured outputs
+- gpt-6-luna structured outputs
 - Intelligent deal filtering
 
 ### 5. **PlannerAgent** (Strategic Intelligence)

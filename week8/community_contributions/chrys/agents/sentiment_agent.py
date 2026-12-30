@@ -71,7 +71,7 @@ class SentimentAgent(AgentBase):
     name = "SENTIMENT_AGENT"
     logger_name = "aria.sentiment_agent"
 
-    def __init__(self, newsapi_key: str = "", model: str = "openrouter/openai/gpt-5-nano", openrouter_key: str = ""):
+    def __init__(self, newsapi_key: str = "", model: str = "openrouter/openai/gpt-6-luna", openrouter_key: str = ""):
         super().__init__()
         self.newsapi_key = newsapi_key or os.getenv("NEWSAPI_KEY", "")
         self.model = model

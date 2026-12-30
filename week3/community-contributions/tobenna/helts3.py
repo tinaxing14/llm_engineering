@@ -17,7 +17,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from transformers import pipeline
 
-OPENROUTER_MODEL = "gpt-5-nano"
+OPENROUTER_MODEL = "gpt-6-luna"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 

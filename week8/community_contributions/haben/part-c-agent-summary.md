@@ -32,7 +32,7 @@ The system operates through a coordinated ensemble of specialized agents, each w
 The journey begins with the **Scanner Agent**, which acts as the system's eyes on the internet.
 
 - **RSS Feed Monitoring**: Continuously scans configured RSS feeds for new deals
-- **Intelligent Parsing**: Uses GPT-5-mini with structured outputs to extract deal information
+- **Intelligent Parsing**: Uses gpt-6-luna with structured outputs to extract deal information
 - **Deal Filtering**: Intelligently filters and selects high-potential deals from scraped content
 - **Memory Management**: Tracks previously surfaced deals to avoid duplicates
 
@@ -76,7 +76,7 @@ The Planning Agent embodies the "autonomous" nature of the system, making intell
 
 ### Morning: The Scan
 
-Every cycle begins with the Scanner Agent awakening to scan the internet. It fetches the latest deals from configured RSS feeds, parsing through hundreds of listings. Using GPT-5-mini with structured outputs, it intelligently extracts product descriptions, prices, and URLs, filtering out low-quality or irrelevant deals.
+Every cycle begins with the Scanner Agent awakening to scan the internet. It fetches the latest deals from configured RSS feeds, parsing through hundreds of listings. Using gpt-6-luna with structured outputs, it intelligently extracts product descriptions, prices, and URLs, filtering out low-quality or irrelevant deals.
 
 ### Midday: The Analysis
 
@@ -218,7 +218,7 @@ OPENAI_API_KEY=your_openai_api_key_here
 
 # Model Configuration
 PLANNING_MODEL=gpt-5.1
-SCANNER_MODEL=gpt-5-mini
+SCANNER_MODEL=gpt-6-luna
 
 # RSS Feed Configuration
 RSS_FEEDS=feed1.xml,feed2.xml,feed3.xml

@@ -10,7 +10,7 @@ single method instruments all of them:
     meter = CostMeter()
     openai = meter.wrap(OpenAI())
 
-    response = openai.chat.completions.create(model="gpt-5-nano", messages=messages)
+    response = openai.chat.completions.create(model="gpt-6-luna", messages=messages)
 
     meter.report()
 
@@ -39,8 +39,8 @@ PRICES_AS_OF = "2026-01"
 PRICES: dict[str, tuple[float, float]] = {
     # OpenAI
     "gpt-5": (1.25, 10.00),
-    "gpt-5-mini": (0.25, 2.00),
-    "gpt-5-nano": (0.05, 0.40),
+    "gpt-6-luna": (0.25, 2.00),
+    "gpt-6-luna": (0.05, 0.40),
     "gpt-4.1": (2.00, 8.00),
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1-nano": (0.10, 0.40),
@@ -84,7 +84,7 @@ _DATE_SUFFIX = re.compile(r"-\d{8}$")
 def normalise(model: str) -> str:
     """Reduce a model id to the key used in PRICES.
 
-    Handles the three shapes the course produces: plain ids (gpt-5-nano),
+    Handles the three shapes the course produces: plain ids (gpt-6-luna),
     namespaced ids from Groq and OpenRouter (openai/gpt-oss-120b), and Ollama
     tags (gpt-oss:20b). Anthropic's dated ids lose the trailing date.
     """
@@ -96,7 +96,9 @@ def normalise(model: str) -> str:
     return _DATE_SUFFIX.sub("", name)
 
 
-def look_up_price(model: str, prices: dict[str, tuple[float, float]]) -> tuple[float, float] | None:
+def look_up_price(
+    model: str, prices: dict[str, tuple[float, float]]
+) -> tuple[float, float] | None:
     """Find rates for a model, or None if it is not in the table."""
     name = normalise(model)
     if name in prices:
@@ -231,7 +233,9 @@ class CostMeter:
         if rates is None:
             return None
         input_rate, output_rate = rates
-        return (call.input_tokens * input_rate + call.output_tokens * output_rate) / 1_000_000
+        return (
+            call.input_tokens * input_rate + call.output_tokens * output_rate
+        ) / 1_000_000
 
     def reset(self) -> None:
         self.calls.clear()
@@ -306,12 +310,15 @@ class CostMeter:
             f"{self.total_cost:>11.6f}"
         )
         lines.append("")
-        lines.append(f"Estimated spend: ${self.total_cost:.4f} (list prices as of {PRICES_AS_OF})")
+        lines.append(
+            f"Estimated spend: ${self.total_cost:.4f} (list prices as of {PRICES_AS_OF})"
+        )
 
         missing = sorted({call.model for call in self.unpriced})
         if missing:
             lines.append(
-                "Not counted, no price on file: " + ", ".join(missing)
+                "Not counted, no price on file: "
+                + ", ".join(missing)
                 + ". Pass prices={...} to CostMeter to include them."
             )
 

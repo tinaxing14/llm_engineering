@@ -10,7 +10,7 @@ from tqdm.notebook import tqdm
 load_dotenv(override=True)
 client = OpenAI()
 
-MODEL = "gpt-5-nano-2025-08-07"
+MODEL = "gpt-6-luna-2025-08-07"
 BATCHES_FOLDER = "batches"
 OUTPUT_FOLDER = "output"
 state = Path("batches.pkl")

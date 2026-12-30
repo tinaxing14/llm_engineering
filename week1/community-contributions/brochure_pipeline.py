@@ -37,7 +37,7 @@ if not api_key:
 
 openai = OpenAI(api_key=api_key)
 
-MODEL = "gpt-5-nano"
+MODEL = "gpt-6-luna"
 
 # ---------------------------------------------------------------------
 # Utility Functions: Simple Web Scraper

@@ -38,7 +38,7 @@ load_dotenv(override=True)
 # else:
 #     print("There might be a problem with your API key? Please visit the troubleshooting notebook!")
 #
-# MODEL = 'gpt-5-nano'
+# MODEL = 'gpt-6-luna'
 # openai_client = OpenAI()
 
 # ==========================

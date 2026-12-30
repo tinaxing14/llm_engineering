@@ -163,7 +163,7 @@ The project talks to Ollama through its **OpenAI-compatible** endpoint:
 - API key: `"ollama"` (a placeholder value — Ollama does not require real authentication)
 - Model: `llama3.2`
 
-This configuration lives entirely in `src/llm.py`. A commented-out block preserves the original paid-OpenAI configuration (`gpt-5-nano` / `gpt-4.1-mini` + `OPENAI_API_KEY`) for reference, in case a future contributor wants to switch back to a hosted model.
+This configuration lives entirely in `src/llm.py`. A commented-out block preserves the original paid-OpenAI configuration (`gpt-6-luna` / `gpt-4.1-mini` + `OPENAI_API_KEY`) for reference, in case a future contributor wants to switch back to a hosted model.
 
 ## Limitations
 

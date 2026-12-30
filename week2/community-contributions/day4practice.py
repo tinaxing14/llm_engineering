@@ -107,7 +107,7 @@ def getOutput(message,history):
         responses=handle_tool_call(message)
         messages.append(message)
         messages.extend(responses)
-        response=openai.chat.completions.create(model='gpt-5-nano',messages=messages,tools=tools)
+        response=openai.chat.completions.create(model='gpt-6-luna',messages=messages,tools=tools)
     return response.choices[0].message.content
 
 

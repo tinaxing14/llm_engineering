@@ -33,7 +33,7 @@ def scrape_website(url: str):
     ]
 
     openai = OpenAI()
-    response = openai.chat.completions.create(model="gpt-5-nano", messages=messages)
+    response = openai.chat.completions.create(model="gpt-6-luna", messages=messages)
     return response.choices[0].message.content
 
 

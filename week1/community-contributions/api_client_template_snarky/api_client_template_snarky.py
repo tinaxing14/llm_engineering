@@ -12,11 +12,11 @@ For example,
 
 ```
 OPENAI_API_KEY=<your OPENAI api key>
-OPENAI_MODEL=gpt-5-nano
+OPENAI_MODEL=gpt-6-luna
 OPENAI_BASE_URL=
 
 GEMINI_API_KEY=<your GEMINI api key>
-GEMINI_MODEL=gpt-5-nano
+GEMINI_MODEL=gpt-6-luna
 GEMINI_BASE_URL=
 
 OLLAMA_API_KEY=ollama
